@@ -216,29 +216,29 @@ La nave recibe, ordena y reparte. No decide nada por sí misma: le pregunta a `m
 `tolerancia.py`.
 
 **HU-01 Registrar sensores.** Como nave quiero que cada sensor se registre con su sector para saber quién cubre qué parte del espacio.
-- [ ] Escucha en `127.0.0.1:5050`, un hilo por sensor.
-- [ ] Sector repetido o inválido → `RECHAZO` y se cierra.
-- [ ] Al registrarse le manda `BIENVENIDA` con la semilla.
+- [x] Escucha en `127.0.0.1:5050`, un hilo por sensor.
+- [x] Sector repetido o inválido → `RECHAZO` y se cierra.
+- [x] Al registrarse le manda `BIENVENIDA` con la semilla.
 
 **HU-02 Mensajes completos.** Como nave y como sensor queremos recibir mensajes enteros aunque TCP los junte o los corte.
-- [ ] Mensajes JSON por línea, leídos con buffer.
-- [ ] Un mensaje mal formado se anota y se ignora.
+- [x] Mensajes JSON por línea, leídos con buffer.
+- [x] Un mensaje mal formado se anota y se ignora.
 
 **HU-03 Ticks y matriz por tick.** Como nave quiero marcar el ritmo y juntar los reportes de cada tick para armar la matriz sin perder datos.
-- [ ] Manda `TICK` a todos cada `SEGUNDOS_TICK`.
-- [ ] Los hilos de los sensores solo dejan eventos en la cola; un único hilo arma la matriz.
-- [ ] Cierra el tick con 8 reportes o a los 1,5 s; los que faltan quedan en `None`.
+- [x] Manda `TICK` a todos cada `SEGUNDOS_TICK`.
+- [x] Los hilos de los sensores solo dejan eventos en la cola; un único hilo arma la matriz.
+- [x] Cierra el tick con 8 reportes o a los 1,5 s; los que faltan quedan en `None`.
 
 **HU-04 Sin duplicados y con prioridad.** Como nave quiero descartar repetidos y atender primero lo grave.
-- [ ] Clave `(tick, sector)`: vale el primero; los repetidos y los de ticks cerrados se descartan y se anotan.
-- [ ] `PriorityQueue`: reporte con detección (valor 1) > sensor caído > tick y reporte vacío > latido. La alerta roja se decide al cerrar el tick, en el mismo hilo, sin pasar por la cola.
+- [x] Clave `(tick, sector)`: vale el primero; los repetidos y los de ticks cerrados se descartan y se anotan.
+- [x] `PriorityQueue`: reporte con detección (valor 1) > sensor caído > tick y reporte vacío > latido. La alerta roja se decide al cerrar el tick, en el mismo hilo, sin pasar por la cola.
 
 **HU-05 Conectar las piezas.** Como equipo queremos que la nave use los módulos de los demás.
-- [ ] Llama a `matriz.decidir` y `elegir_maniobra` al cerrar cada tick e imprime `texto_matriz`.
-- [ ] Llama a `tolerancia.sectores_caidos` cada segundo y manda `COBERTURA` según `elegir_cubridor`.
-- [ ] Llama a `tolerancia.auditar` con `cielo.valor_sector` como valor esperado.
-- [ ] Llama a `puente.publicar(estado)` al cerrar cada tick y reenvía las órdenes del panel como `ORDEN`.
-- [ ] Escribe `registro.log`.
+- [x] Llama a `matriz.decidir` y `elegir_maniobra` al cerrar cada tick e imprime `texto_matriz`.
+- [x] Llama a `tolerancia.sectores_caidos` cada segundo y manda `COBERTURA` según `elegir_cubridor`.
+- [x] Llama a `tolerancia.auditar` con `cielo.valor_sector` como valor esperado.
+- [x] Llama a `puente.publicar(estado)` al cerrar cada tick y reenvía las órdenes del panel como `ORDEN`.
+- [x] Escribe `registro.log`.
 
 | Tarea | Descripción | Depende de |
 |-------|-------------|------------|
